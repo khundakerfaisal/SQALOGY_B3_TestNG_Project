@@ -18,7 +18,10 @@ public class pimTestRunner extends Setup {
     public void loginWithValidCred() throws InterruptedException {
         driver.get("https://opensource-demo.orangehrmlive.com/web/index.php/auth/login");
         loginPages loginPages=new loginPages(driver);
-        loginPages.enterLogin("Admin","admin123");
+        String username=System.getProperty("username");
+        String password=System.getProperty("password");
+        loginPages.enterLogin(username,password);
+//        loginPages.enterLogin("Admin","admin123");
         Thread.sleep(2000);
 
         String ExpectedResult=driver.findElement(By.tagName("h6")).getText();

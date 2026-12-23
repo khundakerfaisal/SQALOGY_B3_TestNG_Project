@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+
+<suite name="Employee Creation">
+    <test name="Login with valid employee">
+        <groups>
+            <run>
+                <include name="smoke"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="TestRunner.loginTestRunner"/>
+        </classes>
+
+    </test>
+    <test name="Check invalid employee">
+        <classes>
+            <class name="TestRunner.invalidLogin"/>
+        </classes>
+
+    </test>
+</suite>

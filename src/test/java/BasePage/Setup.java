@@ -11,14 +11,14 @@ public class Setup {
 
     public WebDriver driver;
 
-    @BeforeTest
+    @BeforeTest(alwaysRun = true)
     public void openBrowser(){
         driver=new ChromeDriver();
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
     }
 
-    @AfterTest
+    @AfterTest(alwaysRun = true)
     public void closeBrowser(){
         driver.quit();
     }

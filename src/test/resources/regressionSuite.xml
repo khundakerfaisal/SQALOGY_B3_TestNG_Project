@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<suite name="HR Portal regression">
+
+    <test name="Login with CLI">
+        <classes>
+            <class name="TestRunner.cliBasedLogin"/>
+        </classes>
+    </test>
+
+    <test name="Create New employee">
+        <classes>
+            <class name="TestRunner.pimTestRunner"/>
+        </classes>
+    </test>
+    <test name="Login With employee">
+        <classes>
+            <class name="TestRunner.loginWithJsonData"/>
+        </classes>
+    </test>
+</suite>

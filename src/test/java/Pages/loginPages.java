@@ -8,6 +8,7 @@ import org.openqa.selenium.support.PageFactory;
 import java.util.List;
 
 public class loginPages {
+
     @FindBy(name ="username")
     WebElement inputUserName;
 
@@ -18,6 +19,7 @@ public class loginPages {
     List<WebElement> submitButton;
 
     public loginPages(WebDriver driver){
+
         PageFactory.initElements(driver,this);
 
     }

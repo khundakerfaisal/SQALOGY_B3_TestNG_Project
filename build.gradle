@@ -19,9 +19,23 @@ dependencies {
     implementation("com.github.javafaker:javafaker:1.0.2")
     // Source: https://mvnrepository.com/artifact/com.googlecode.json-simple/json-simple
     implementation("com.googlecode.json-simple:json-simple:1.1.1")
+
+    // Source: https://mvnrepository.com/artifact/io.qameta.allure/allure-testng
+    implementation("io.qameta.allure:allure-testng:3.2.0")
 }
 
 test {
-//    useJUnitPlatform()
-    useTestNG()
+
+    useTestNG(){
+        if (project.hasProperty("username") & project.hasProperty("password")){
+            systemProperties.put("username",project.property("username"))
+            systemProperties.put("password",project.property("password"))
+        }
+
+        if (project.hasProperty("suiteName")){
+            systemProperties.put("suiteName",project.property("suiteName"))
+        }
+
+        suites "./src/test/resources/" +systemProperties.get("suiteName")
+    }
 }
