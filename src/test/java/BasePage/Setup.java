@@ -1,5 +1,8 @@
 package BasePage;
 
+import UtilityFolder.utilityPages;
+import com.aventstack.extentreports.ExtentReports;
+import com.aventstack.extentreports.ExtentTest;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterTest;
@@ -9,17 +12,27 @@ import java.time.Duration;
 
 public class Setup {
 
+
     public WebDriver driver;
+    public ExtentReports extent;
+    public ExtentTest test;
+    public ExtentTest node;
+
 
     @BeforeTest(alwaysRun = true)
-    public void openBrowser(){
-        driver=new ChromeDriver();
+    public void openBrowser() {
+        extent = utilityPages.getInstance();
+        test = extent.createTest("Browser Run successfully");
+        driver = new ChromeDriver();
         driver.manage().window().maximize();
         driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(20));
+        test.pass("Browser open successfully");
     }
 
     @AfterTest(alwaysRun = true)
-    public void closeBrowser(){
+    public void closeBrowser() {
         driver.quit();
+        test.pass("Browser close successfully");
+        extent.flush();
     }
 }

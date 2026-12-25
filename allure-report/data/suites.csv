@@ -1,0 +1,3 @@
+"DESCRIPTION","DURATION IN MS","NAME","PARENT SUITE","START TIME","STATUS","STOP TIME","SUB SUITE","SUITE","TEST CLASS","TEST METHOD"
+"","15206","loginWithValidCred","Employee Creation","2026-12-25","passed","2026-12-25","TestRunner.loginTestRunner","Login with valid employee","TestRunner.loginTestRunner","loginWithValidCred"
+"","14057","Login with invalid credential","Employee Creation","2026-12-25","passed","2026-12-25","TestRunner.invalidLogin","Check invalid employee","TestRunner.invalidLogin","invalidLogin"

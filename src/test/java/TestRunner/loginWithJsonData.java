@@ -21,7 +21,7 @@ public class loginWithJsonData extends Setup {
             String userName= utilityPages.getEmployee().get("UserName").toString();
             String password= utilityPages.getEmployee().get("Password").toString();
 
-            loginPages.enterLogin(userName,password);
+            loginPages.enterLogin(userName,password,node);
             Thread.sleep(2000);
 
             String ExpectedResult=driver.findElement(By.tagName("h6")).getText();
