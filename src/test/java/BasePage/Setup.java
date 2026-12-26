@@ -32,7 +32,9 @@ public class Setup {
     @AfterTest(alwaysRun = true)
     public void closeBrowser() {
         driver.quit();
-        test.pass("Browser close successfully");
+        ExtentTest node=test.createNode("Browser close successfully");
+        node.pass("Browser closed");
+
         extent.flush();
     }
 }
